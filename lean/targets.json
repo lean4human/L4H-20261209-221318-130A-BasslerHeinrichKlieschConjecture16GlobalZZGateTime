@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-221318-130A-BasslerHeinrichKlieschConjecture16GlobalZZGateTime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 2$ and let $M$ be any real symmetric $n\\times n$ matrix with zero diagonal. Set\n$$\nS_n=\\{m\\in\\{-1,+1\\}^n:m_n=+1\\},\\qquad d(M)=\\max_{1\\le i<j\\le n}|M_{ij}|.\n$$\nDoes every such $M$ admit a schedule of nonnegative durations $(\\lambda_m)_{m\\in S_n}$ satisfying\n$$\n\\begin{aligned}\nM_{ij} &= \\sum_{m\\in S_n}\\lambda_m m_i m_j &&(1\\le i<j\\le n),\\\\\n\\sum_{m\\in S_n}\\lambda_m &\\le d(M)\\begin{cases}\nn, & n\\text{ odd},\\\\\nn-1, & n\\text{ even}.\n\\end{cases}\n\\end{aligned}\n$$\nThe total duration is the objective of the gate-synthesis linear program (12), so this is the conjectured upper bound on the optimal total gate time. Theorem 21 of the paper gives equality at the optimum when every upper-triangular coupling is $M_{ij}=-c$ for a constant $c>0$.",
+          "title": "Baßler–Heinrich–Kliesch Conjecture 16 on the global ZZ gate-time bound",
+          "value": "The parity factor gives a sharp uniform bound on entangling time in terms of the largest effective coupling and the number of qubits."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 2$，$M$ 为任意实对称 $n\\times n$ 零对角矩阵。记\n$$\nS_n=\\{m\\in\\{-1,+1\\}^n:m_n=+1\\},\\qquad d(M)=\\max_{1\\le i<j\\le n}|M_{ij}|.\n$$\n对每个这样的 $M$，是否都存在一组非负的演化时长 $(\\lambda_m)_{m\\in S_n}$，使得\n$$\n\\begin{aligned}\nM_{ij} &= \\sum_{m\\in S_n}\\lambda_m m_i m_j &&(1\\le i<j\\le n),\\\\\n\\sum_{m\\in S_n}\\lambda_m &\\le d(M)\\begin{cases}\nn, & n\\text{ 为奇数},\\\\\nn-1, & n\\text{ 为偶数}.\n\\end{cases}\n\\end{aligned}\n$$\n总时长是原文门合成线性规划 (12) 的目标值，因此这等价于对最优总门时间的上界猜想。原文定理 21 说明，取常数 $c>0$ 并令所有严格上三角耦合为 $M_{ij}=-c$ 时，最优值达到该上界。",
+          "title": "Baßler–Heinrich–Kliesch 猜想 16：全局 ZZ 门的门时间上界",
+          "value": "这一随量子比特数奇偶性变化的系数，把最大有效耦合与量子比特数转化为纠缠演化时间的尖锐统一上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "P. Baßler",
+          "M. Heinrich",
+          "M. Kliesch"
+        ],
+        "locator": "§7, printed and PDF p. 14, Conjecture 16, Eq. (44). Also stated in §3, p. 5, Eq. (15).",
+        "path": "README.md",
+        "prior_credit": "Baßler, Heinrich and Kliesch proposed the uniform upper bound in Conjecture 16 and established its sharpness by Theorem 21. The pinned TrureTuring theorem proves existence of a feasible schedule within the bound for all effective coupling matrices in the target.",
+        "revision": "9bcd5f4b68b05ab3bc21b53da8f3f564c78fe787",
+        "sha256": "196a0c88c0eceedf1364b25b5a126ef0abbe1f0e1d0501b1ebb792d59603e491"
+      },
+      "state": "preparing",
+      "target_digest": "e862aec6058aaa6de033bce52d8e27ecaf33b15536ba395fa59714e9c4352cfa"
+    }
+  }
 }
