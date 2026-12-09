@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first nontrivial dimension is two. A one-qubit model has no interacting pair and zero entangling time. The assertion starts at two.",
+      "clause": "domain",
+      "conclusion": "Each input satisfying the domain assumptions is required to have a bounded feasible witness of its own.",
+      "definitions": "The same Fin n indexes rows and columns. M.IsSymm and entrywise zero diagonal express the paper’s Sym₀ space.",
+      "dependencies": "The paper’s Eq. (7) defines Sym₀ and Eq. (9) gives effective couplings. A complete nonzero physical J permits every effective M by choosing the target A entrywise.",
+      "hypotheses": "The sole mathematical input restrictions are n at least two, real entries, symmetry and zero diagonal. The physical support assumption explains the reduction to M.",
+      "nonvacuity": "For every admitted n the zero matrix is in the domain, and a chosen strict upper entry and its symmetric mate may take any real value.",
+      "quantifiers": "The natural dimension and every real matrix of that dimension are universally quantified before the schedule is chosen.",
+      "scope_and_credit": "Baßler, Heinrich and Kliesch supply the coupling model and the conjectured upper bound. The formal target uses the reduced coupling domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the subtype has the two encodings (+1,+1) and (−1,+1), which give opposite products on the unique upper pair.",
+      "clause": "sign-vectors",
+      "conclusion": "The sign subtype selects exactly one representative of every simultaneous-sign-reversal pair and the pair products are preserved.",
+      "definitions": "The subtype uses Boolean false for sign +1 and true for sign −1, as realized by the real power of −1 with the bit as exponent.",
+      "dependencies": "Paper Eq. (4) shows the sign-reversal symmetry. Eq. (16) fixes the last sign to +1.",
+      "hypotheses": "For n at least two there is exactly one Fin n index whose value plus one equals n.",
+      "nonvacuity": "The all-false assignment represents the all-positive sign vector and belongs to the subtype in each allowed dimension.",
+      "quantifiers": "For each admitted n the schedule ranges over all sign assignments obeying one condition on the last coordinate.",
+      "scope_and_credit": "The convention is the one chosen by the paper’s authors in §4 and is used in the frozen statement to index the LP variables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero schedule is feasible when M is zero and uses zero total duration, including at the smallest admitted dimension.",
+      "clause": "schedule",
+      "conclusion": "The obligation is existence of one nonnegative feasible schedule with the stated total bound for each admissible input.",
+      "definitions": "The schedule is a function from GlobalZZSignVec n to the reals, with nonnegativity as the first conjunct of globalZZIsFeasible.",
+      "dependencies": "Paper Eq. (12) imposes coordinatewise nonnegativity and reports existence of an optimum. The frozen statement quantifies the corresponding durations directly.",
+      "hypotheses": "Time slots of zero duration are allowed. Feasibility also imposes the equality for every strict upper pair.",
+      "nonvacuity": "At n = 2 the unique upper entry can be positive or negative and the two normalized sign encodings permit either sign.",
+      "quantifiers": "Each permitted input matrix has an existentially quantified schedule. Every duration indexed by a normalized sign vector must be nonnegative.",
+      "scope_and_credit": "The paper gives the LP model. The pinned TrureTuring result supplies existence of the bounded schedule required by the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the equality has a single pair. At all admitted sizes the schedule may have nonzero total duration while the input diagonal is zero.",
+      "clause": "couplings",
+      "conclusion": "The weighted moment equals the prescribed coupling on each strict upper pair, exactly the constraint V λ = v(M).",
+      "definitions": "The one-based pair 1 ≤ i < j ≤ n corresponds to two Fin n indices in strict order. Boolean sign powers give the real product m_i m_j.",
+      "dependencies": "The columns of V in Eqs. (10)–(12) are the strict upper parts of sign outer products, with the representative convention from Eq. (16).",
+      "hypotheses": "The schedule has nonnegative coordinates and the input is symmetric with zero diagonal. Its strict upper entries determine the full input.",
+      "nonvacuity": "Projection to strict upper pairs enforces a genuine coupling constraint for every admissible dimension.",
+      "quantifiers": "The equality must hold for every i and j with i < j, using a single schedule and summing over all normalized encodings.",
+      "scope_and_credit": "The coupling equation and vectorization come from §2 of the paper. The diagonal is fixed as an input assumption and the LP constrains strict upper moments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When M is zero the maximum is zero. At n = 2 it is the absolute value of the single upper entry.",
+      "clause": "coupling-maximum",
+      "conclusion": "The resulting quantity is the entrywise infinity norm of the upper-coupling vector multiplying the parity factor in Eq. (44).",
+      "definitions": "The Lean maximum uses Option to include a zero and assigns zero to other index pairs. Absolute values on upper pairs are already nonnegative.",
+      "dependencies": "Section 2 vectorizes the strict upper part. Lemma 7 identifies the maximum upper-entry magnitude with the norm used in Conjecture 16.",
+      "hypotheses": "Finite indexing and n at least two ensure that padding by zero gives the ordinary maximum of the upper-coupling magnitudes.",
+      "nonvacuity": "An admissible matrix with an upper entry of magnitude one and its symmetric mate has positive d(M).",
+      "quantifiers": "For each admitted M the maximum ranges over every strict upper pair, a finite nonempty index set because n is at least two.",
+      "scope_and_credit": "The source uses the ℓ∞ norm of the effective coupling. Padding by zero is a finite-maximum representation in the frozen Lean target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the factor is one and at n = 3 it is three. Zero effective coupling permits total time zero.",
+      "clause": "time-bound",
+      "conclusion": "An attained optimum is at most the displayed bound exactly when a feasible witness within that bound exists.",
+      "definitions": "globalZZGateBound casts n for odd n and n−1 for even n to the reals. Multiplication in the opposite order from the exposition has the same real value.",
+      "dependencies": "Conjecture 16 uses Eq. (44), also printed as Eq. (15). Theorem 21 and Eq. (65) independently supply equality on the extremal family in the source.",
+      "hypotheses": "The feasible set is finite-dimensional with nonnegative variables. The source establishes existence of an attained optimal value in Eq. (12).",
+      "nonvacuity": "Theorem 21 exhibits positive-scale matrices achieving the bound, so the uniform constant is sharp in every admitted dimension.",
+      "quantifiers": "The upper bound applies to the total of the same feasible witness for each natural n at least two and each permitted M.",
+      "scope_and_credit": "Baßler, Heinrich and Kliesch posed the general inequality and proved sharpness on a family. The pinned TrureTuring theorem proves the general feasible-witness assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "660f535cf57e21f9854843a9ec24dbe01dec6a3837975a9b0a02b1c08178885d",
+  "repository": "lean4human/L4H-20261209-221318-130A-BasslerHeinrichKlieschConjecture16GlobalZZGateTime",
+  "reviewer_operation": "site-review-tbccSzMBuXs48t9qAfF8c_rZD9x5wpzj_9MIlqrLZ20",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six frozen source excerpts account for the universal input, normalized sign domain, existential nonnegative schedule, every strict upper coupling equation, the maximum coupling magnitude, and the parity-dependent total-time inequality. In the paper, Eq. (12) minimizes this total and attains its optimum, making the frozen witness formulation equivalent to Eq. (44). The physical support and entrywise quotient explain the effective-input model. Theorem 21 supplies the sharpness credit recorded in the manuscript.",
+  "source_digest": "196a0c88c0eceedf1364b25b5a126ef0abbe1f0e1d0501b1ebb792d59603e491",
+  "target_id": "proposition"
+}
