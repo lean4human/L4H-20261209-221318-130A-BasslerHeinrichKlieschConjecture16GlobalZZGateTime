@@ -24,6 +24,30 @@
           "value": "这一随量子比特数奇偶性变化的系数，把最大有效耦合与量子比特数转化为纠缠演化时间的尖锐统一上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The two-qubit case uses a single upper pair and factor one. Zero input admits zero total duration. Below two qubits there is no pairwise ZZ interaction, and the frozen universal quantifier starts at two.",
+        "correspondence": {
+          "conclusion": "A nonnegative schedule realizes every strict upper pair and has total time at most the largest absolute coupling times n for odd n or n−1 for even n.",
+          "correspondence": "The source minimizes exactly the same sum over these feasible encodings and states the optimum is attained. A feasible witness within the budget is therefore equivalent to the optimal objective satisfying the inequality.",
+          "definitions": "Equations (7), (9) and (12) give the effective real symmetric zero-diagonal coupling and the feasible LP. Equation (16) selects the last sign to be positive. The norm takes the largest absolute upper entry.",
+          "hypotheses": "The target takes every natural n at least two and every real symmetric zero-diagonal M. The hardware support condition is used when translating from A and J to M in the source model.",
+          "reviewer": "site-review-tbccSzMBuXs48t9qAfF8c_rZD9x5wpzj_9MIlqrLZ20",
+          "scope": "The target is the general upper inequality in Conjecture 16. Theorem 21 establishes sharpness at the optimal value for the signed negative rank-one off-diagonal family.",
+          "source_statement": "Conjecture 16 in §7, Eq. (44), and its restatement in §3, Eq. (15), assert the same uniform upper bound on optimal global ZZ gate time."
+        },
+        "dependencies": "The LP interpretation uses the sign-reversal symmetry in Eq. (4), the reduction in Eq. (9), the optimum-existence paragraph following Eq. (12), and the normalized encodings in Eq. (16).",
+        "domains": "The index type Fin n uses zero-based positions, with the last position represented by i.val + 1 = n. The sign indices form a finite Boolean subtype and the couplings and durations are real.",
+        "evidence": {
+          "audit_sha256": "7d518b6cba7801d69da3649b2fdf714e78bd378309efb2878ec907cece908a95",
+          "owner_pull_request": 1,
+          "proposal_sha256": "660f535cf57e21f9854843a9ec24dbe01dec6a3837975a9b0a02b1c08178885d"
+        },
+        "nonvacuity": "All real symmetric zero-diagonal effective couplings are taken as input, including matrices with a prescribed nonzero upper coupling. In every admitted dimension the paper exhibits nonzero inputs that attain the bound.",
+        "preparer": "site-publication-9bcd5f4b68b05ab3bc21b53da8f3f564c78fe787",
+        "reviewer": "site-review-tbccSzMBuXs48t9qAfF8c_rZD9x5wpzj_9MIlqrLZ20",
+        "source_sha256": "196a0c88c0eceedf1364b25b5a126ef0abbe1f0e1d0501b1ebb792d59603e491",
+        "target_digest": "e862aec6058aaa6de033bce52d8e27ecaf33b15536ba395fa59714e9c4352cfa"
+      },
       "source": {
         "authors": [
           "P. Baßler",
@@ -36,7 +60,7 @@
         "revision": "9bcd5f4b68b05ab3bc21b53da8f3f564c78fe787",
         "sha256": "196a0c88c0eceedf1364b25b5a126ef0abbe1f0e1d0501b1ebb792d59603e491"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e862aec6058aaa6de033bce52d8e27ecaf33b15536ba395fa59714e9c4352cfa"
     }
   }

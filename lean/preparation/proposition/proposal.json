@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ and let $M$ be any real symmetric $n\\times n$ matrix with zero diagonal.",
+      "id": "domain",
+      "lean_fragment": "∀ (n : ℕ), 2 ≤ n → ∀ M : Matrix (Fin n) (Fin n) ℝ,\n    M.IsSymm → (∀ i, M i i = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_n=\\{m\\in\\{-1,+1\\}^n:m_n=+1\\}",
+      "id": "sign-vectors",
+      "lean_fragment": "{s : Fin n → Bool // ∀ i, i.val + 1 = n → s i = false}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such $M$ admit a schedule of nonnegative durations $(\\lambda_m)_{m\\in S_n}$ satisfying",
+      "id": "schedule",
+      "lean_fragment": "∃ lam, globalZZIsFeasible M lam",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_{ij} &= \\sum_{m\\in S_n}\\lambda_m m_i m_j &&(1\\le i<j\\le n),",
+      "id": "couplings",
+      "lean_fragment": "∀ i j, i < j →\n    M i j = ∑ m, lam m * ((-1 : ℝ) ^ (m.val i).toNat * (-1 : ℝ) ^ (m.val j).toNat)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d(M)=\\max_{1\\le i<j\\le n}|M_{ij}|.",
+      "id": "coupling-maximum",
+      "lean_fragment": "Finset.univ.sup' Finset.univ_nonempty (fun p : Option (Fin n × Fin n) =>\n    p.elim 0 (fun e => if e.1 < e.2 then |M e.1 e.2| else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{m\\in S_n}\\lambda_m &\\le d(M)\\begin{cases}\nn, & n\\text{ odd},\\\\\nn-1, & n\\text{ even}.\n\\end{cases}",
+      "id": "time-bound",
+      "lean_fragment": "∑ m, lam m ≤ globalZZGateBound n * globalZZOffDiagSup M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9bcd5f4b68b05ab3bc21b53da8f3f564c78fe787",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the uniform time bound by existence of a nonnegative sign schedule realizing all effective couplings within the budget. The paper establishes that the LP attains its optimum, which gives the equivalence with the bound on optimal time.",
+      "credit": "P. Baßler, M. Heinrich and M. Kliesch proposed Conjecture 16 and proved the sharpness family in Theorem 21. The pinned TrureTuring declaration result proves the universal schedule bound used for the Lean target.",
+      "motivation": "The bound controls the entangling time needed to synthesize a global ZZ gate. For a fixed maximum absolute effective coupling, the parity factor gives a sharp time estimate growing linearly with the qubit count.",
+      "statement": "Let $n\\ge 2$ and let $M$ be any real symmetric $n\\times n$ matrix with zero diagonal. Set\n$$\nS_n=\\{m\\in\\{-1,+1\\}^n:m_n=+1\\},\\qquad d(M)=\\max_{1\\le i<j\\le n}|M_{ij}|.\n$$\nDoes every such $M$ admit a schedule of nonnegative durations $(\\lambda_m)_{m\\in S_n}$ satisfying\n$$\n\\begin{aligned}\nM_{ij} &= \\sum_{m\\in S_n}\\lambda_m m_i m_j &&(1\\le i<j\\le n),\\\\\n\\sum_{m\\in S_n}\\lambda_m &\\le d(M)\\begin{cases}\nn, & n\\text{ odd},\\\\\nn-1, & n\\text{ even}.\n\\end{cases}\n\\end{aligned}\n$$\nThe total duration is the objective of the gate-synthesis linear program (12), so this is the conjectured upper bound on the optimal total gate time. Theorem 21 of the paper gives equality at the optimum when every upper-triangular coupling is $M_{ij}=-c$ for a constant $c>0$.",
+      "title": "Baßler–Heinrich–Kliesch Conjecture 16 on the global ZZ gate-time bound"
+    },
+    "zh": {
+      "contribution": "形式化目标要求存在一组非负时长，在预算内实现所有严格上三角的有效耦合。原文线性规划能取到最优值，所以这与限制最优总时长等价。",
+      "credit": "P. Baßler、M. Heinrich 与 M. Kliesch 在猜想 16 中提出统一上界，并在定理 21 中证明一族实例达到上界。TrureTuring 固定版本中的 result 证明了形式化目标所需的一般时长上界。",
+      "motivation": "该上界控制合成全局 ZZ 门所需的纠缠演化时间。最大有效耦合固定时，随奇偶性变化的系数给出随量子比特数线性增长的尖锐时间上界。",
+      "statement": "设 $n\\ge 2$，$M$ 为任意实对称 $n\\times n$ 零对角矩阵。记\n$$\nS_n=\\{m\\in\\{-1,+1\\}^n:m_n=+1\\},\\qquad d(M)=\\max_{1\\le i<j\\le n}|M_{ij}|.\n$$\n对每个这样的 $M$，是否都存在一组非负的演化时长 $(\\lambda_m)_{m\\in S_n}$，使得\n$$\n\\begin{aligned}\nM_{ij} &= \\sum_{m\\in S_n}\\lambda_m m_i m_j &&(1\\le i<j\\le n),\\\\\n\\sum_{m\\in S_n}\\lambda_m &\\le d(M)\\begin{cases}\nn, & n\\text{ 为奇数},\\\\\nn-1, & n\\text{ 为偶数}.\n\\end{cases}\n\\end{aligned}\n$$\n总时长是原文门合成线性规划 (12) 的目标值，因此这等价于对最优总门时间的上界猜想。原文定理 21 说明，取常数 $c>0$ 并令所有严格上三角耦合为 $M_{ij}=-c$ 时，最优值达到该上界。",
+      "title": "Baßler–Heinrich–Kliesch 猜想 16：全局 ZZ 门的门时间上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221318-130A-BasslerHeinrichKlieschConjecture16GlobalZZGateTime",
+  "review_scope": {
+    "boundary_cases": "The two-qubit case uses a single upper pair and factor one. Zero input admits zero total duration. Below two qubits there is no pairwise ZZ interaction, and the frozen universal quantifier starts at two.",
+    "correspondence": {
+      "conclusion": "A nonnegative schedule realizes every strict upper pair and has total time at most the largest absolute coupling times n for odd n or n−1 for even n.",
+      "correspondence": "The source minimizes exactly the same sum over these feasible encodings and states the optimum is attained. A feasible witness within the budget is therefore equivalent to the optimal objective satisfying the inequality.",
+      "definitions": "Equations (7), (9) and (12) give the effective real symmetric zero-diagonal coupling and the feasible LP. Equation (16) selects the last sign to be positive. The norm takes the largest absolute upper entry.",
+      "hypotheses": "The target takes every natural n at least two and every real symmetric zero-diagonal M. The hardware support condition is used when translating from A and J to M in the source model.",
+      "reviewer": "site-review-tbccSzMBuXs48t9qAfF8c_rZD9x5wpzj_9MIlqrLZ20",
+      "scope": "The target is the general upper inequality in Conjecture 16. Theorem 21 establishes sharpness at the optimal value for the signed negative rank-one off-diagonal family.",
+      "source_statement": "Conjecture 16 in §7, Eq. (44), and its restatement in §3, Eq. (15), assert the same uniform upper bound on optimal global ZZ gate time."
+    },
+    "dependencies": "The LP interpretation uses the sign-reversal symmetry in Eq. (4), the reduction in Eq. (9), the optimum-existence paragraph following Eq. (12), and the normalized encodings in Eq. (16).",
+    "domains": "The index type Fin n uses zero-based positions, with the last position represented by i.val + 1 = n. The sign indices form a finite Boolean subtype and the couplings and durations are real.",
+    "nonvacuity": "All real symmetric zero-diagonal effective couplings are taken as input, including matrices with a prescribed nonzero upper coupling. In every admitted dimension the paper exhibits nonzero inputs that attain the bound.",
+    "preparer": "site-publication-9bcd5f4b68b05ab3bc21b53da8f3f564c78fe787",
+    "reviewer": "site-review-tbccSzMBuXs48t9qAfF8c_rZD9x5wpzj_9MIlqrLZ20",
+    "source_sha256": "196a0c88c0eceedf1364b25b5a126ef0abbe1f0e1d0501b1ebb792d59603e491",
+    "target_digest": "e862aec6058aaa6de033bce52d8e27ecaf33b15536ba395fa59714e9c4352cfa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "P. Baßler",
+      "M. Heinrich",
+      "M. Kliesch"
+    ],
+    "locator": "§7, printed and PDF p. 14, Conjecture 16, Eq. (44). Also stated in §3, p. 5, Eq. (15).",
+    "path": "README.md",
+    "prior_credit": "Baßler, Heinrich and Kliesch proposed the uniform upper bound in Conjecture 16 and established its sharpness by Theorem 21. The pinned TrureTuring theorem proves existence of a feasible schedule within the bound for all effective coupling matrices in the target.",
+    "revision": "9bcd5f4b68b05ab3bc21b53da8f3f564c78fe787",
+    "sha256": "196a0c88c0eceedf1364b25b5a126ef0abbe1f0e1d0501b1ebb792d59603e491"
+  },
+  "source_digest": "196a0c88c0eceedf1364b25b5a126ef0abbe1f0e1d0501b1ebb792d59603e491",
+  "sources": {
+    "README.md": {
+      "sha256": "196a0c88c0eceedf1364b25b5a126ef0abbe1f0e1d0501b1ebb792d59603e491"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Sign encodings with the final sign fixed to +1 (Boolean false). -/\nabbrev GlobalZZSignVec (n : ℕ) :=\n  {s : Fin n → Bool // ∀ i, i.val + 1 = n → s i = false}\n\n/-- A nonnegative schedule reproduces each strictly upper triangular coupling. -/\ndef globalZZIsFeasible {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) (lam : GlobalZZSignVec n → ℝ) : Prop :=\n  (∀ m, 0 ≤ lam m) ∧ ∀ i j, i < j →\n    M i j = ∑ m, lam m * ((-1 : ℝ) ^ (m.val i).toNat * (-1 : ℝ) ^ (m.val j).toNat)\n\n/-- The largest absolute coupling, with zero included in the finite maximum. -/\nnoncomputable def globalZZOffDiagSup {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  Finset.univ.sup' Finset.univ_nonempty (fun p : Option (Fin n × Fin n) =>\n    p.elim 0 (fun e => if e.1 < e.2 then |M e.1 e.2| else 0))\n\n/-- The parity-dependent factor in the gate-time bound. -/\nnoncomputable def globalZZGateBound (n : ℕ) : ℝ := ((if Even n then n - 1 else n : ℕ) : ℝ)\n\n/-- Conjecture 16, in the bounded feasible schedule formulation of the upper bound. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ M : Matrix (Fin n) (Fin n) ℝ,\n    M.IsSymm → (∀ i, M i i = 0) →\n    ∃ lam, globalZZIsFeasible M lam ∧ ∑ m, lam m ≤ globalZZGateBound n * globalZZOffDiagSup M\n",
+    "state": "preparing",
+    "target_digest": "e862aec6058aaa6de033bce52d8e27ecaf33b15536ba395fa59714e9c4352cfa"
+  },
+  "target_id": "proposition"
+}
